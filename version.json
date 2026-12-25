@@ -2,14 +2,21 @@
   "apps": [
     {
       "id": "com.projecthunt.prototype",
-      "minimum": "1.1.0",
-      "latest": "1.2.0",
+      "minimum": "1.3.0",
+      "latest": "1.3.0",
       "title": "NEW BLOBS ARE HERE",
-      "message": "The sea and the rain are quieter, and you can set how loud everything is.",
+      "message": "Everybody needs the same version now, so you can all play together. Update to go on.",
       "button": "UPDATE",
       "url": "https://ibrahim-mh.github.io/find-my-blob/",
       "download": "FindMyBlob.apk",
       "changelog": [
+        {
+          "version": "1.3.0",
+          "changes": [
+            "Everybody plays the same version: older ones have to update first",
+            "Online matches only start with the newest version"
+          ]
+        },
         {
           "version": "1.2.0",
           "changes": [

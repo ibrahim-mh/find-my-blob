@@ -2,14 +2,24 @@
   "apps": [
     {
       "id": "com.projecthunt.prototype",
-      "minimum": "1.4.0",
-      "latest": "1.4.0",
+      "minimum": "1.5.0",
+      "latest": "1.5.0",
       "title": "NEW BLOBS ARE HERE",
       "message": "Everybody needs the same version now, so you can all play together. Update to go on.",
       "button": "UPDATE",
       "url": "https://ibrahim-mh.github.io/find-my-blob/",
       "download": "FindMyBlob.apk",
       "changelog": [
+        {
+          "version": "1.5.0",
+          "changes": [
+            "Every level has a floor above and a floor below. Take the stairs!",
+            "To take the stairs, push sideways and up (or down) together",
+            "Pinch to zoom while you paint",
+            "Hiders can keep painting during the hunt, and drag to look around",
+            "The hunt lasts 3 minutes"
+          ]
+        },
         {
           "version": "1.4.0",
           "changes": [

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find My Blob - download</title>
-<meta name="description" content="Paint yourself to match the wall, hold still, and hope the hunter walks past. Free hide and seek game for Android.">
+<meta name="description" content="Hey, I made a game. After a fight with Claude we named it Find My Blob. So give it a try.">
 <link rel="icon" href="icon.png">
 <style>
   @font-face { font-family: Bangers; src: url(Bangers.ttf); font-display: swap }
@@ -26,6 +26,7 @@
   #about span { background: var(--cream); padding: 3px 12px; border-radius: 8px }
   main { max-width: 760px; margin: auto; padding: 12px 20px 60px }
   h2 { font-size: 38px; color: var(--yellow); margin: 40px 0 10px }
+  h3 { font-size: 21px; margin: 18px 0 0 }
   li { margin: 8px 0 } ul, ol { padding-left: 1.3em }
   .pictures { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 36px; padding-bottom: 8px }
   .pictures img { width: min(86%, 560px); border-radius: 14px; scroll-snap-align: center; flex: none; height: auto }
@@ -36,14 +37,14 @@
 <header>
   <img src="icon.png" alt="" width="148" height="148">
   <h1>Find My Blob</h1>
-  <p>Paint yourself to match the wall, hold still, and hope the hunter walks past.</p>
+  <p>Hey, I made a game.<br>After a fight with Claude we named it Find My Blob.<br>So give it a try.</p>
   <a class="get" id="get" href="FindMyBlob.apk">Download</a>
   <div id="about"><span>For Android phones. Free, no ads, no account</span></div>
 </header>
 <main>
   <section id="news" hidden>
-    <h2>What's new</h2>
-    <ul id="changes"></ul>
+    <h2>Changelog</h2>
+    <div id="changes"></div>
   </section>
   <h2>How to install</h2>
   <ol>
@@ -66,8 +67,13 @@
   const app = (await answer.json()).apps.find(a => a.download);
   const get = document.getElementById('get'), about = document.querySelector('#about span');
   get.href = app.download;
-  if (app.changes?.length) {
-    document.getElementById('changes').replaceChildren(...app.changes.map(text => Object.assign(document.createElement('li'), { textContent: text })));
+  const make = (tag, textContent = '') => Object.assign(document.createElement(tag), { textContent });
+  if (app.changelog?.length) {
+    document.getElementById('changes').replaceChildren(...app.changelog.flatMap(({ version, changes }) => {
+      const list = make('ul');
+      list.append(...changes.map(text => make('li', text)));
+      return [make('h3', 'Version ' + version), list];
+    }));
     document.getElementById('news').hidden = false;
   }
   about.textContent = `Version ${app.latest} for Android phones. Free, no ads, no account`;

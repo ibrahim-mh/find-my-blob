@@ -9,10 +9,23 @@
       "button": "UPDATE",
       "url": "https://ibrahim-mh.github.io/find-my-blob/",
       "download": "FindMyBlob.apk",
-      "changes": [
-        "The sea and the rain are quieter",
-        "New sound screen: set music, effects and background, also during online matches",
-        "A softer sound when you pick a colour"
+      "changelog": [
+        {
+          "version": "1.2.0",
+          "changes": [
+            "The sea and the rain are quieter",
+            "New sound screen: set music, effects and background, also during online matches",
+            "A softer sound when you pick a colour"
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "changes": [
+            "Hiders whistle now and then, and the hunter hears from which side",
+            "A whistle button to tease the hunter",
+            "The game tells you when there is a new version"
+          ]
+        }
       ]
     },
     {

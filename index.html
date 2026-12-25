@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find My Blob - download</title>
+<meta name="description" content="Paint yourself to match the wall, hold still, and hope the hunter walks past. Free hide and seek game for Android.">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family: Bangers; src: url(Bangers.ttf); font-display: swap }
+  @font-face { font-family: Oswald; src: url(Oswald.ttf); font-display: swap }
+  :root { --ink: #12141c; --cream: #fff5e0; --orange: #ff8c29; --yellow: #ffd147 }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: var(--ink); color: var(--cream); font: 18px/1.5 Oswald, "Arial Narrow", sans-serif }
+  header { position: relative; overflow: hidden; padding: 40px 20px 56px; text-align: center; color: var(--ink);
+    background: repeating-conic-gradient(from 5deg at 50% 45%, var(--yellow) 0 10deg, #ffb02e 0 20deg) }
+  header img { width: 148px; height: 148px; border-radius: 32px; border: 6px solid var(--cream); display: block; margin: 0 auto 14px }
+  h1, h2 { font-family: Bangers, Impact, sans-serif; font-weight: 400; letter-spacing: .03em; line-height: 1.05 }
+  h1 { font-size: clamp(52px, 15vw, 96px); color: var(--cream); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill }
+  header p { font-size: 20px; max-width: 26em; margin: 10px auto 26px; background: var(--cream); padding: 6px 16px; border-radius: 12px; width: fit-content }
+  .get { display: inline-block; font: 400 44px/1 Bangers, Impact, sans-serif; letter-spacing: .04em; text-decoration: none; color: var(--ink);
+    background: var(--orange); padding: 22px 44px 18px; border-radius: 22px; border: 5px solid var(--ink); box-shadow: 0 8px 0 var(--ink) }
+  .get:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink) }
+  .get:focus-visible { outline: 5px solid var(--cream); outline-offset: 4px }
+  #about { margin-top: 24px; font-size: 17px }
+  #about span { background: var(--cream); padding: 3px 12px; border-radius: 8px }
+  main { max-width: 760px; margin: auto; padding: 12px 20px 60px }
+  h2 { font-size: 38px; color: var(--yellow); margin: 40px 0 10px }
+  li { margin: 8px 0 } ul, ol { padding-left: 1.3em }
+  .pictures { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 36px; padding-bottom: 8px }
+  .pictures img { width: min(86%, 560px); border-radius: 14px; scroll-snap-align: center; flex: none; height: auto }
+  .small { opacity: .72; font-size: 16px; margin-top: 10px }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="" width="148" height="148">
+  <h1>Find My Blob</h1>
+  <p>Paint yourself to match the wall, hold still, and hope the hunter walks past.</p>
+  <a class="get" id="get" href="FindMyBlob.apk">Download</a>
+  <div id="about"><span>For Android phones. Free, no ads, no account</span></div>
+</header>
+<main>
+  <section id="news" hidden>
+    <h2>What's new</h2>
+    <ul id="changes"></ul>
+  </section>
+  <h2>How to install</h2>
+  <ol>
+    <li>Tap Download and wait until it is finished.</li>
+    <li>Open the file FindMyBlob.apk.</li>
+    <li>If your phone says that your browser may not install apps, open the settings it offers, allow it, and go back.</li>
+    <li>Tap Install, or Update if you already have the game.</li>
+  </ol>
+  <p class="small">Your settings stay when you update. If the phone says that the app was not installed, remove the old version first and try again.</p>
+  <div class="pictures">
+    <img src="picture-1.jpg" alt="A picture from the game" width="960" height="540" loading="lazy">
+    <img src="picture-2.jpg" alt="A picture from the game" width="960" height="540" loading="lazy">
+    <img src="picture-3.jpg" alt="A picture from the game" width="960" height="540" loading="lazy">
+  </div>
+</main>
+<script>
+// Everything about the version comes from version.json, the same file the game asks. Without it the plain link still works.
+(async () => {
+  const answer = await fetch('version.json', { cache: 'no-cache' });
+  const app = (await answer.json()).apps.find(a => a.download);
+  const get = document.getElementById('get'), about = document.querySelector('#about span');
+  get.href = app.download;
+  if (app.changes?.length) {
+    document.getElementById('changes').replaceChildren(...app.changes.map(text => Object.assign(document.createElement('li'), { textContent: text })));
+    document.getElementById('news').hidden = false;
+  }
+  about.textContent = `Version ${app.latest} for Android phones. Free, no ads, no account`;
+  const file = await fetch(app.download, { method: 'HEAD' });
+  const size = Number(file.headers.get('content-length'));
+  if (file.ok && size > 1e6) about.textContent = `Version ${app.latest} for Android phones, ${Math.round(size / 1e6)} MB. Free, no ads, no account`;
+})().catch(() => {});
+</script>
+</body>
+</html>

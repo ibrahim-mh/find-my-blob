@@ -2,14 +2,20 @@
   "apps": [
     {
       "id": "com.projecthunt.prototype",
-      "minimum": "1.3.0",
-      "latest": "1.3.0",
+      "minimum": "1.4.0",
+      "latest": "1.4.0",
       "title": "NEW BLOBS ARE HERE",
       "message": "Everybody needs the same version now, so you can all play together. Update to go on.",
       "button": "UPDATE",
       "url": "https://ibrahim-mh.github.io/find-my-blob/",
       "download": "FindMyBlob.apk",
       "changelog": [
+        {
+          "version": "1.4.0",
+          "changes": [
+            "The main screen shows which version you have"
+          ]
+        },
         {
           "version": "1.3.0",
           "changes": [

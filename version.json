@@ -3,16 +3,16 @@
     {
       "id": "com.projecthunt.prototype",
       "minimum": "1.1.0",
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "title": "NEW BLOBS ARE HERE",
-      "message": "Hiders whistle now, so listen carefully. This version is too old to play with the others.",
+      "message": "The sea and the rain are quieter, and you can set how loud everything is.",
       "button": "UPDATE",
       "url": "https://ibrahim-mh.github.io/find-my-blob/",
       "download": "FindMyBlob.apk",
       "changes": [
-        "Hiders whistle now and then, and the hunter hears from which side",
-        "A whistle button to tease the hunter",
-        "The game tells you when there is a new version"
+        "The sea and the rain are quieter",
+        "New sound screen: set music, effects and background, also during online matches",
+        "A softer sound when you pick a colour"
       ]
     },
     {

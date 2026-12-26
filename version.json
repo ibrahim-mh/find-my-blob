@@ -2,14 +2,24 @@
   "apps": [
     {
       "id": "com.projecthunt.prototype",
-      "minimum": "1.5.0",
-      "latest": "1.5.0",
+      "minimum": "1.6.0",
+      "latest": "1.6.0",
       "title": "NEW BLOBS ARE HERE",
       "message": "Everybody needs the same version now, so you can all play together. Update to go on.",
       "button": "UPDATE",
       "url": "https://ibrahim-mh.github.io/find-my-blob/",
-      "download": "FindMyBlob.apk",
+      "download": "https://github.com/ibrahim-mh/find-my-blob/releases/download/1.6.0/FindMyBlob-1.6.0.apk",
+      "megabytes": 98,
       "changelog": [
+        {
+          "version": "1.6.0",
+          "changes": [
+            "The blobs have a new whistle. You will know it when you hear it",
+            "Wear headphones: you hear where the whistles come from",
+            "Hints on the loading screen teach you how the game works",
+            "The names we did not pick are not crossed out any more. They have feelings too"
+          ]
+        },
         {
           "version": "1.5.0",
           "changes": [

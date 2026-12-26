@@ -41,7 +41,7 @@
   <img src="icon.png" alt="" width="148" height="148">
   <h1>Find My Blob</h1>
   <p>You paint yourself to hide, and your friends try to&nbsp;find&nbsp;you.<br>Give it a try.</p>
-  <a class="get" id="get" href="FindMyBlob.apk">Download</a>
+  <a class="get" id="get" href="https://github.com/ibrahim-mh/find-my-blob/releases/latest">Download</a>
   <div id="about"><span>For Android phones. Free, no ads, no account</span></div>
 </header>
 <main>
@@ -52,7 +52,7 @@
   <h2>How to install</h2>
   <ol>
     <li>Tap Download and wait until it is finished.</li>
-    <li>Open the file FindMyBlob.apk.</li>
+    <li>Open the file <span id="file">you downloaded</span>.</li>
     <li>If your phone says that your browser may not install apps, open the settings it offers, allow it, and go back.</li>
     <li>Tap Install, or Update if you already have the game.</li>
   </ol>
@@ -64,12 +64,13 @@
   </div>
 </main>
 <script>
-// Everything about the version comes from version.json, the same file the game asks. Without it the plain link still works.
+// Everything about the version comes from version.json, the same file the game asks. Without it the link leads to the newest release.
 (async () => {
   const answer = await fetch('version.json', { cache: 'no-cache' });
   const app = (await answer.json()).apps.find(a => a.download);
   const get = document.getElementById('get'), about = document.querySelector('#about span');
   get.href = app.download;
+  document.getElementById('file').textContent = app.download.split('/').pop();
   const make = (tag, textContent = '') => Object.assign(document.createElement(tag), { textContent });
   if (app.changelog?.length) {
     document.getElementById('changes').replaceChildren(...app.changelog.flatMap(({ version, changes }) => {
@@ -79,10 +80,7 @@
     }));
     document.getElementById('news').hidden = false;
   }
-  about.textContent = `Version ${app.latest} for Android phones. Free, no ads, no account`;
-  const file = await fetch(app.download, { method: 'HEAD' });
-  const size = Number(file.headers.get('content-length'));
-  if (file.ok && size > 1e6) about.textContent = `Version ${app.latest} for Android phones, ${Math.round(size / 1e6)} MB. Free, no ads, no account`;
+  about.textContent = `Version ${app.latest} for Android phones${app.megabytes ? `, ${app.megabytes} MB` : ''}. Free, no ads, no account`;
 })().catch(() => {});
 </script>
 </body>
